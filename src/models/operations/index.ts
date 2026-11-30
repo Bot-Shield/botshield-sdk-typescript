@@ -37,6 +37,7 @@ export * from "./sdk-validate-signal.js";
 export * from "./sdk-verify-resolution.js";
 export * from "./sdk-verify-token.js";
 export * from "./secured-accounts-list.js";
+export * from "./secured-accounts-number-check.js";
 export * from "./secured-accounts-revoke.js";
 export * from "./secured-accounts-status.js";
 export * from "./signin-confirm.js";

@@ -348,6 +348,7 @@ run();
 ### [SecuredAccounts](docs/sdks/securedaccounts/README.md)
 
 * [list](docs/sdks/securedaccounts/README.md#list) - List Secured Accounts
+* [checkNumber](docs/sdks/securedaccounts/README.md#checknumber) - Check a member's number against their BotShield
 * [revoke](docs/sdks/securedaccounts/README.md#revoke) - Revoke a Secured Account
 * [getStatus](docs/sdks/securedaccounts/README.md#getstatus) - Get Secured Account status
 
@@ -410,6 +411,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`inlinePasskeyGetOptions`](docs/sdks/inlinepasskey/README.md#getoptions) - Start the inline passkey for one request
 - [`recoveryExchange`](docs/sdks/recovery/README.md#exchange) - Redeem a recovery code
 - [`recoveryOtherRoute`](docs/sdks/recovery/README.md#otherroute) - Report another sign-in reset
+- [`securedAccountsCheckNumber`](docs/sdks/securedaccounts/README.md#checknumber) - Check a member's number against their BotShield
 - [`securedAccountsGetStatus`](docs/sdks/securedaccounts/README.md#getstatus) - Get Secured Account status
 - [`securedAccountsList`](docs/sdks/securedaccounts/README.md#list) - List Secured Accounts
 - [`securedAccountsRevoke`](docs/sdks/securedaccounts/README.md#revoke) - Revoke a Secured Account
