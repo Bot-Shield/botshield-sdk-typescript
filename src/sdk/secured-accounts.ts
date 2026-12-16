@@ -3,8 +3,10 @@
  */
 
 import { securedAccountsCheckNumber } from "../funcs/secured-accounts-check-number.js";
+import { securedAccountsGetNumberCheckResult } from "../funcs/secured-accounts-get-number-check-result.js";
 import { securedAccountsGetStatus } from "../funcs/secured-accounts-get-status.js";
 import { securedAccountsList } from "../funcs/secured-accounts-list.js";
+import { securedAccountsRequestNumberCheck } from "../funcs/secured-accounts-request-number-check.js";
 import { securedAccountsRevoke } from "../funcs/secured-accounts-revoke.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
@@ -42,6 +44,44 @@ export class SecuredAccounts extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.SecuredAccountsNumberCheckResponse> {
     return unwrapAsync(securedAccountsCheckNumber(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Start a number check in the BotShield app
+   *
+   * @remarks
+   * Start a number check your member answers in the BotShield app, so you never collect or see the number. Returns a one-time `request_id` (valid five minutes) and `open_url`: open it for the member, they confirm with their passkey in BotShield, and BotShield sends them back to your `return_url` with `?request_id=…`. Then read the one answer, server to server, with `secured-accounts/number-check-result`. Only for a member with a live Secured Account with you in your key's environment. `return_url` must be an absolute https address; with a production key, on a domain your company verified in the BotShield Console. Server API keys only; site keys (`pk_…`) are refused.
+   */
+  async requestNumberCheck(
+    security: operations.SecuredAccountsNumberCheckRequestSecurity,
+    request: operations.SecuredAccountsNumberCheckRequestRequest,
+    options?: RequestOptions,
+  ): Promise<operations.SecuredAccountsNumberCheckRequestResponse> {
+    return unwrapAsync(securedAccountsRequestNumberCheck(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a number check's answer
+   *
+   * @remarks
+   * The one answer to a check started with `secured-accounts/number-check-request`: `pending`, `checked`, `not_checked` or `expired`. Only your company, with a key of the same environment, can read it. Server API keys only.
+   */
+  async getNumberCheckResult(
+    security: operations.SecuredAccountsNumberCheckResultSecurity,
+    request: operations.SecuredAccountsNumberCheckResultRequest,
+    options?: RequestOptions,
+  ): Promise<operations.SecuredAccountsNumberCheckResultResponse> {
+    return unwrapAsync(securedAccountsGetNumberCheckResult(
       this,
       security,
       request,

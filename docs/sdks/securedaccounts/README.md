@@ -6,6 +6,8 @@
 
 * [list](#list) - List Secured Accounts
 * [checkNumber](#checknumber) - Check a member's number against their BotShield
+* [requestNumberCheck](#requestnumbercheck) - Start a number check in the BotShield app
+* [getNumberCheckResult](#getnumbercheckresult) - Read a number check's answer
 * [revoke](#revoke) - Revoke a Secured Account
 * [getStatus](#getstatus) - Get Secured Account status
 
@@ -150,6 +152,156 @@ run();
 ### Response
 
 **Promise\<[operations.SecuredAccountsNumberCheckResponse](../../models/operations/secured-accounts-number-check-response.md)\>**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| errors.BotShieldDefaultError | 4XX, 5XX                     | \*/\*                        |
+
+## requestNumberCheck
+
+Start a number check your member answers in the BotShield app, so you never collect or see the number. Returns a one-time `request_id` (valid five minutes) and `open_url`: open it for the member, they confirm with their passkey in BotShield, and BotShield sends them back to your `return_url` with `?request_id=…`. Then read the one answer, server to server, with `secured-accounts/number-check-result`. Only for a member with a live Secured Account with you in your key's environment. `return_url` must be an absolute https address; with a production key, on a domain your company verified in the BotShield Console. Server API keys only; site keys (`pk_…`) are refused.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="SecuredAccountsNumberCheckRequest" method="post" path="/secured-accounts/number-check-request" -->
+```typescript
+import { BotShield } from "botshield-sdk";
+
+const botShield = new BotShield();
+
+async function run() {
+  const result = await botShield.securedAccounts.requestNumberCheck({
+    apiKeyAuth: "<YOUR_API_KEY_HERE>",
+  }, {
+    platformUserRef: "<value>",
+    returnUrl: "https://only-graffiti.net",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { BotShieldCore } from "botshield-sdk/core.js";
+import { securedAccountsRequestNumberCheck } from "botshield-sdk/funcs/secured-accounts-request-number-check.js";
+
+// Use `BotShieldCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const botShield = new BotShieldCore();
+
+async function run() {
+  const res = await securedAccountsRequestNumberCheck(botShield, {
+    apiKeyAuth: "<YOUR_API_KEY_HERE>",
+  }, {
+    platformUserRef: "<value>",
+    returnUrl: "https://only-graffiti.net",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("securedAccountsRequestNumberCheck failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.SecuredAccountsNumberCheckRequestRequest](../../models/operations/secured-accounts-number-check-request-request.md)                                                | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `security`                                                                                                                                                                     | [operations.SecuredAccountsNumberCheckRequestSecurity](../../models/operations/secured-accounts-number-check-request-security.md)                                              | :heavy_check_mark:                                                                                                                                                             | The security requirements to use for the request.                                                                                                                              |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.SecuredAccountsNumberCheckRequestResponse](../../models/operations/secured-accounts-number-check-request-response.md)\>**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| errors.BotShieldDefaultError | 4XX, 5XX                     | \*/\*                        |
+
+## getNumberCheckResult
+
+The one answer to a check started with `secured-accounts/number-check-request`: `pending`, `checked`, `not_checked` or `expired`. Only your company, with a key of the same environment, can read it. Server API keys only.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="SecuredAccountsNumberCheckResult" method="post" path="/secured-accounts/number-check-result" -->
+```typescript
+import { BotShield } from "botshield-sdk";
+
+const botShield = new BotShield();
+
+async function run() {
+  const result = await botShield.securedAccounts.getNumberCheckResult({
+    apiKeyAuth: "<YOUR_API_KEY_HERE>",
+  }, {
+    requestId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { BotShieldCore } from "botshield-sdk/core.js";
+import { securedAccountsGetNumberCheckResult } from "botshield-sdk/funcs/secured-accounts-get-number-check-result.js";
+
+// Use `BotShieldCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const botShield = new BotShieldCore();
+
+async function run() {
+  const res = await securedAccountsGetNumberCheckResult(botShield, {
+    apiKeyAuth: "<YOUR_API_KEY_HERE>",
+  }, {
+    requestId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("securedAccountsGetNumberCheckResult failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.SecuredAccountsNumberCheckResultRequest](../../models/operations/secured-accounts-number-check-result-request.md)                                                  | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `security`                                                                                                                                                                     | [operations.SecuredAccountsNumberCheckResultSecurity](../../models/operations/secured-accounts-number-check-result-security.md)                                                | :heavy_check_mark:                                                                                                                                                             | The security requirements to use for the request.                                                                                                                              |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.SecuredAccountsNumberCheckResultResponse](../../models/operations/secured-accounts-number-check-result-response.md)\>**
 
 ### Errors
 

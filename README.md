@@ -349,6 +349,8 @@ run();
 
 * [list](docs/sdks/securedaccounts/README.md#list) - List Secured Accounts
 * [checkNumber](docs/sdks/securedaccounts/README.md#checknumber) - Check a member's number against their BotShield
+* [requestNumberCheck](docs/sdks/securedaccounts/README.md#requestnumbercheck) - Start a number check in the BotShield app
+* [getNumberCheckResult](docs/sdks/securedaccounts/README.md#getnumbercheckresult) - Read a number check's answer
 * [revoke](docs/sdks/securedaccounts/README.md#revoke) - Revoke a Secured Account
 * [getStatus](docs/sdks/securedaccounts/README.md#getstatus) - Get Secured Account status
 
@@ -412,8 +414,10 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`recoveryExchange`](docs/sdks/recovery/README.md#exchange) - Redeem a recovery code
 - [`recoveryOtherRoute`](docs/sdks/recovery/README.md#otherroute) - Report another sign-in reset
 - [`securedAccountsCheckNumber`](docs/sdks/securedaccounts/README.md#checknumber) - Check a member's number against their BotShield
+- [`securedAccountsGetNumberCheckResult`](docs/sdks/securedaccounts/README.md#getnumbercheckresult) - Read a number check's answer
 - [`securedAccountsGetStatus`](docs/sdks/securedaccounts/README.md#getstatus) - Get Secured Account status
 - [`securedAccountsList`](docs/sdks/securedaccounts/README.md#list) - List Secured Accounts
+- [`securedAccountsRequestNumberCheck`](docs/sdks/securedaccounts/README.md#requestnumbercheck) - Start a number check in the BotShield app
 - [`securedAccountsRevoke`](docs/sdks/securedaccounts/README.md#revoke) - Revoke a Secured Account
 - [`signInConfirm`](docs/sdks/signin/README.md#confirm) - Redeem a passkey sign-in
 - [`signInRequest`](docs/sdks/signin/README.md#request) - Ask for a passkey sign-in
