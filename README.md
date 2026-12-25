@@ -339,6 +339,9 @@ run();
 
 * [getOptions](docs/sdks/inlinepasskey/README.md#getoptions) - Start the inline passkey for one request
 * [complete](docs/sdks/inlinepasskey/README.md#complete) - Finish the inline passkey for one request
+* [manageOptions](docs/sdks/inlinepasskey/README.md#manageoptions) - Start one Manage Passkey action
+* [managePasskeys](docs/sdks/inlinepasskey/README.md#managepasskeys) - List the person's passkeys
+* [removePasskey](docs/sdks/inlinepasskey/README.md#removepasskey) - Remove one passkey
 
 ### [Recovery](docs/sdks/recovery/README.md)
 
@@ -411,6 +414,9 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`gatesList`](docs/sdks/gates/README.md#list) - List gates
 - [`inlinePasskeyComplete`](docs/sdks/inlinepasskey/README.md#complete) - Finish the inline passkey for one request
 - [`inlinePasskeyGetOptions`](docs/sdks/inlinepasskey/README.md#getoptions) - Start the inline passkey for one request
+- [`inlinePasskeyManageOptions`](docs/sdks/inlinepasskey/README.md#manageoptions) - Start one Manage Passkey action
+- [`inlinePasskeyManagePasskeys`](docs/sdks/inlinepasskey/README.md#managepasskeys) - List the person's passkeys
+- [`inlinePasskeyRemovePasskey`](docs/sdks/inlinepasskey/README.md#removepasskey) - Remove one passkey
 - [`recoveryExchange`](docs/sdks/recovery/README.md#exchange) - Redeem a recovery code
 - [`recoveryOtherRoute`](docs/sdks/recovery/README.md#otherroute) - Report another sign-in reset
 - [`securedAccountsCheckNumber`](docs/sdks/securedaccounts/README.md#checknumber) - Check a member's number against their BotShield
@@ -550,9 +556,8 @@ run();
 **Primary errors:**
 * [`BotShieldError`](./src/models/errors/bot-shield-error.ts): The base class for HTTP error responses.
   * [`ErrorResponse`](./src/models/errors/error-response.ts): Internal server error. Status code `500`. *
-  * [`InvalidInputError`](./src/models/errors/invalid-input-error.ts): Invalid input. Status code `400`. *
 
-<details><summary>Less common errors (6)</summary>
+<details><summary>Less common errors (7)</summary>
 
 <br />
 
@@ -565,6 +570,7 @@ run();
 
 
 **Inherit from [`BotShieldError`](./src/models/errors/bot-shield-error.ts)**:
+* [`InvalidInputError`](./src/models/errors/invalid-input-error.ts): Invalid input. Status code `400`. Applicable to 36 of 46 methods.*
 * [`ResponseValidationError`](./src/models/errors/response-validation-error.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>

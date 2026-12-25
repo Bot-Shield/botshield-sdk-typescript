@@ -224,6 +224,14 @@ actions:
     update: { x-speakeasy-group: inlinePasskey, x-speakeasy-name-override: getOptions, x-speakeasy-mcp: { disabled: true } }
   - target: $.paths["/request/passkey-complete"].post
     update: { x-speakeasy-group: inlinePasskey, x-speakeasy-name-override: complete, x-speakeasy-mcp: { disabled: true } }
+  # SDK 4.4 (LOOP 229 / CO-119 row H): Manage Passkey inside a company's app (request-scoped, PUBLIC).
+  # client.inlinePasskey.manageOptions / .managePasskeys / .removePasskey
+  - target: $.paths["/request/passkey-manage-options"].post
+    update: { x-speakeasy-group: inlinePasskey, x-speakeasy-name-override: manageOptions, x-speakeasy-mcp: { disabled: true } }
+  - target: $.paths["/request/passkey-manage-view"].post
+    update: { x-speakeasy-group: inlinePasskey, x-speakeasy-name-override: managePasskeys, x-speakeasy-mcp: { disabled: true } }
+  - target: $.paths["/request/passkey-remove"].post
+    update: { x-speakeasy-group: inlinePasskey, x-speakeasy-name-override: removePasskey, x-speakeasy-mcp: { disabled: true } }
 
   # ────────────────────────────────────────────────────────────────────────────
   # 4.0 (SDK 4.0.0) — new partner-server operations. EXCLUDED from MCP.

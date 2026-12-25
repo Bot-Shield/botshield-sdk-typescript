@@ -4,6 +4,9 @@
 
 import { inlinePasskeyComplete } from "../funcs/inline-passkey-complete.js";
 import { inlinePasskeyGetOptions } from "../funcs/inline-passkey-get-options.js";
+import { inlinePasskeyManageOptions } from "../funcs/inline-passkey-manage-options.js";
+import { inlinePasskeyManagePasskeys } from "../funcs/inline-passkey-manage-passkeys.js";
+import { inlinePasskeyRemovePasskey } from "../funcs/inline-passkey-remove-passkey.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -41,6 +44,63 @@ export class InlinePasskey extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RequestPasskeyCompleteResponse> {
     return unwrapAsync(inlinePasskeyComplete(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Start one Manage Passkey action
+   *
+   * @remarks
+   * Manage Passkey, step 1. Returns WebAuthn request options for ONE action on a Manage Passkey request: `view` (list the person's passkeys) or `remove` (with the `credential_id` to remove). The challenge is bound to this request, this action and (for remove) this passkey, and owned by the BotShield ID your company's active link names for the request's `partner_user_ref`; `allowCredentials` are that ID's passkeys. Public: no API key; the request_id is the credential. Refusals: `not_enabled`, `not_manage_request`, `not_linked`, `no_passkey`, `not_found`, `last_passkey` (remove: the last passkey of an ID with any link is never removed), `request_*` (unknown, closed or expired).
+   *
+   * Wire: HTTP 200 with the result at `data.data`; a refusal at `data.error`.
+   */
+  async manageOptions(
+    request: operations.RequestPasskeyManageOptionsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RequestPasskeyManageOptionsResponse> {
+    return unwrapAsync(inlinePasskeyManageOptions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List the person's passkeys
+   *
+   * @remarks
+   * Manage Passkey, `view`. Send the person's fresh passkey answer (user verification required) over a `view` challenge; returns that BotShield ID's passkeys. Never a session, a token or the BotShield ID. Public: no API key. Refusals: `not_enabled`, `challenge_expired`, `wrong_identity`, `assertion_invalid`, `user_not_verified`, `wrong_app`, `not_manage_request`, `not_linked`, `request_*`.
+   *
+   * Wire: HTTP 200 with the result at `data.data`; a refusal at `data.error`.
+   */
+  async managePasskeys(
+    request: operations.RequestPasskeyManageViewRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RequestPasskeyManageViewResponse> {
+    return unwrapAsync(inlinePasskeyManagePasskeys(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove one passkey
+   *
+   * @remarks
+   * Manage Passkey, `remove`. Send the person's fresh passkey answer (user verification required) over a `remove` challenge for that `credential_id`; that one passkey is removed. The last passkey of a BotShield ID with any link is never removed (`last_passkey`), so a removal can never leave an account without a passkey. Public: no API key. Refusals: `not_enabled`, `last_passkey`, `not_found`, `challenge_expired`, `wrong_identity`, `assertion_invalid`, `user_not_verified`, `wrong_app`, `not_manage_request`, `not_linked`, `request_*`.
+   *
+   * Wire: HTTP 200 with the result at `data.data`; a refusal at `data.error`.
+   */
+  async removePasskey(
+    request: operations.RequestPasskeyRemoveRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RequestPasskeyRemoveResponse> {
+    return unwrapAsync(inlinePasskeyRemovePasskey(
       this,
       request,
       options,

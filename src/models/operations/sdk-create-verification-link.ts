@@ -34,6 +34,17 @@ export const Mode = {
  */
 export type Mode = ClosedEnum<typeof Mode>;
 
+/**
+ * `passkey_manage` asks for a Manage Passkey request: the request your app then uses with inlinePasskey.manageOptions, .managePasskeys and .removePasskey so the person can see and remove their BotShield passkeys inside your app. Secret key only (a site key is refused), with `partner_user_ref`, never with `notarize` or `act`. The request is never completed; it expires. Absent: a normal request.
+ */
+export const Purpose = {
+  PasskeyManage: "passkey_manage",
+} as const;
+/**
+ * `passkey_manage` asks for a Manage Passkey request: the request your app then uses with inlinePasskey.manageOptions, .managePasskeys and .removePasskey so the person can see and remove their BotShield passkeys inside your app. Secret key only (a site key is refused), with `partner_user_ref`, never with `notarize` or `act`. The request is never completed; it expires. Absent: a normal request.
+ */
+export type Purpose = ClosedEnum<typeof Purpose>;
+
 export type SDKCreateVerificationLinkRequest = {
   /**
    * **Deprecated.** Ignored — the value is discarded and never stored. Identity does not
@@ -100,6 +111,10 @@ export type SDKCreateVerificationLinkRequest = {
    * What the person is confirming, shown verbatim on their card (e.g. "Trade with sam_k — 2 GA for $180"). Only with `act` (`act_label_without_act`). Plain words only: a link, a domain or a URI scheme is refused (`act_label_has_link`). Display only — it is NOT in the token; bind terms through `act` (e.g. a hash of them), which the token carries.
    */
   actLabel?: string | undefined;
+  /**
+   * `passkey_manage` asks for a Manage Passkey request: the request your app then uses with inlinePasskey.manageOptions, .managePasskeys and .removePasskey so the person can see and remove their BotShield passkeys inside your app. Secret key only (a site key is refused), with `partner_user_ref`, never with `notarize` or `act`. The request is never completed; it expires. Absent: a normal request.
+   */
+  purpose?: Purpose | undefined;
 };
 
 export const SDKCreateVerificationLinkSDKTypeResponse = {
@@ -335,6 +350,13 @@ export const Mode$outboundSchema: z.ZodNativeEnum<typeof Mode> =
   Mode$inboundSchema;
 
 /** @internal */
+export const Purpose$inboundSchema: z.ZodNativeEnum<typeof Purpose> = z
+  .nativeEnum(Purpose);
+/** @internal */
+export const Purpose$outboundSchema: z.ZodNativeEnum<typeof Purpose> =
+  Purpose$inboundSchema;
+
+/** @internal */
 export const SDKCreateVerificationLinkRequest$inboundSchema: z.ZodType<
   SDKCreateVerificationLinkRequest,
   z.ZodTypeDef,
@@ -355,6 +377,7 @@ export const SDKCreateVerificationLinkRequest$inboundSchema: z.ZodType<
   gate: types.optional(types.string()),
   act: types.optional(types.string()),
   act_label: types.optional(types.string()),
+  purpose: types.optional(Purpose$inboundSchema),
 }).transform((v) => {
   return remap$(v, {
     "user_email": "userEmail",
@@ -385,6 +408,7 @@ export type SDKCreateVerificationLinkRequest$Outbound = {
   gate?: string | undefined;
   act?: string | undefined;
   act_label?: string | undefined;
+  purpose?: string | undefined;
 };
 
 /** @internal */
@@ -408,6 +432,7 @@ export const SDKCreateVerificationLinkRequest$outboundSchema: z.ZodType<
   gate: z.string().optional(),
   act: z.string().optional(),
   actLabel: z.string().optional(),
+  purpose: Purpose$outboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
     userEmail: "user_email",

@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: ae7c3584-be59-4f2d-b368-1c23ba537874
 management:
-  docChecksum: 5c9cc918926ed0a186267c1225bf556a
+  docChecksum: fe711db2fe7871023067545030b87a0f
   docVersion: 2.0.0
   speakeasyVersion: 1.796.3
   generationVersion: 2.934.1
@@ -11,9 +11,9 @@ management:
   installationURL: https://github.com/Bot-Shield/botshield-sdk-typescript
   published: true
 persistentEdits:
-  generation_id: 9b78566c-18ab-45f7-aa02-347eb76b2fb7
-  pristine_commit_hash: dfbeab742131f39c3c0d6e64f597e02484a2e210
-  pristine_tree_hash: 8ca144d41bf8267932dccf773a9247c622b002f1
+  generation_id: 4c8596de-708b-4425-b0ca-94faf592ee83
+  pristine_commit_hash: 62cc18b0f4326aec2df2002796461a10d3f0a81a
+  pristine_tree_hash: e6c669ae8a628a7d2b10ca3f3d76ab41ad31c5e3
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -647,6 +647,14 @@ trackedFiles:
     id: 5895da0fc5be
     last_write_checksum: sha1:a86a33256640f5b22ee1851529ce081efa6eb9ab
     pristine_git_object: 98493cf226e02811bd60b2a3d0586fd093e2ab46
+  docs/models/operations/passkey.md:
+    id: 56f387d86b8e
+    last_write_checksum: sha1:6f0ba49690ffbaa280e9494f489ad1cfdf02c37e
+    pristine_git_object: 910249e51e7e3cf906ff56e29c425b6de845ed88
+  docs/models/operations/purpose.md:
+    id: af44b44a8820
+    last_write_checksum: sha1:a7337090aba7742907bbba796b967e07e9472783
+    pristine_git_object: 15f500e4606b636db2f842d0fc7094461d29649b
   docs/models/operations/push-skipped.md:
     id: 1e5d1c3c1f39
     last_write_checksum: sha1:756170368d12009459165c31ce34da709a5afe4f
@@ -719,6 +727,50 @@ trackedFiles:
     id: d9021d300752
     last_write_checksum: sha1:07a295786a5ae056c0c4547dba1330a1d5c7de50
     pristine_git_object: 7ef5d525287cef3b56704f9a71f89be20b28a5ac
+  docs/models/operations/request-passkey-manage-options-action.md:
+    id: eff6c11d6723
+    last_write_checksum: sha1:d80934de1521d819b6a8b3c2e45adc6614cdcbf5
+    pristine_git_object: 7237dca720c52af0c80946411f62d5fab3f8469f
+  docs/models/operations/request-passkey-manage-options-data-data.md:
+    id: 8955185fb882
+    last_write_checksum: sha1:985922163905da5e7ad6a42ab64da57cafaddbd7
+    pristine_git_object: 49ed069e78e530de462834d9d610a5bdd247f817
+  docs/models/operations/request-passkey-manage-options-data.md:
+    id: 91ba85a7321a
+    last_write_checksum: sha1:1bd7791d4b30bc58ebf448e1340a352a9481c767
+    pristine_git_object: ecf8ae872dbe0dc3efaf829263600f79b30ad643
+  docs/models/operations/request-passkey-manage-options-error.md:
+    id: 27ac7f45def2
+    last_write_checksum: sha1:373f7d64dc6c427b27e0a819e975ad3db85a9ccf
+    pristine_git_object: 1e750d7464421616e38c9ca67d579487700b86e2
+  docs/models/operations/request-passkey-manage-options-request.md:
+    id: 454e72e8a75a
+    last_write_checksum: sha1:cdc802f48fea6c92644db6cb385daa34de28dacd
+    pristine_git_object: 6fe44cf6a3ba45b1cc4674187f5fb45fc64e3654
+  docs/models/operations/request-passkey-manage-options-response.md:
+    id: a209053be2c7
+    last_write_checksum: sha1:052d58859d3109f9b72aefc9d24d6ed4c760936e
+    pristine_git_object: bdfd4b12cdb542b4b148a3ce35b2bddb87c30f86
+  docs/models/operations/request-passkey-manage-view-data-data.md:
+    id: 88f47542e05e
+    last_write_checksum: sha1:4cda9215297c5cf9452e5017d3eae55a40fdeeba
+    pristine_git_object: c718b7807accd599c5fc98f69ae925596cdb4624
+  docs/models/operations/request-passkey-manage-view-data.md:
+    id: 0e3016e100fe
+    last_write_checksum: sha1:e48b852839bab903bffc59b38c4c1644fe6b146f
+    pristine_git_object: 79d7505f7203c813684a4d1865a3c33618cdb410
+  docs/models/operations/request-passkey-manage-view-error.md:
+    id: 0a44a275bfc9
+    last_write_checksum: sha1:08cb869133c78586ec639eb3efb6fa6baa16464e
+    pristine_git_object: 101e666d2ea69d61fb1184530927799423addf9f
+  docs/models/operations/request-passkey-manage-view-request.md:
+    id: 002bbc0eaa0d
+    last_write_checksum: sha1:1b216218412e48caf1a0fec83809e814c5604d80
+    pristine_git_object: 91d66ebe740bc597a79df8730b86ad24c3ec46d2
+  docs/models/operations/request-passkey-manage-view-response.md:
+    id: dc5b05c6ccad
+    last_write_checksum: sha1:a010253f75f471b9c63fe1ca6d6302668680d05c
+    pristine_git_object: 04342488069a57d5d37f71952c06f6cd062f096c
   docs/models/operations/request-passkey-options-data.md:
     id: 4bde8af496fa
     last_write_checksum: sha1:78e565312a9526d4908213330b57354b29d69c2c
@@ -739,6 +791,26 @@ trackedFiles:
     id: 99bab774013b
     last_write_checksum: sha1:a506fd7c3fed608f43103320ea4d203b913074c9
     pristine_git_object: 4e89673b2f9719fc6255d5bb7620a43922ccd44e
+  docs/models/operations/request-passkey-remove-data-data.md:
+    id: fe815ec6d7dd
+    last_write_checksum: sha1:d5c6e157290df89426779547de7099bc1eb2c02f
+    pristine_git_object: 467f9ed2d9d796be3ce4578b377735fcee2cc6a6
+  docs/models/operations/request-passkey-remove-data.md:
+    id: 489d069592ae
+    last_write_checksum: sha1:ea236d16aa710d608a9fa276d2782e8c911403b3
+    pristine_git_object: 78129952275ad4d3f213f2d9da1b79e7caf4f4f4
+  docs/models/operations/request-passkey-remove-error.md:
+    id: 0def9363d4a2
+    last_write_checksum: sha1:5c3cbe8d0b6f245e9b6519772904b77832ed9f62
+    pristine_git_object: 040bb61291c2ed3b949905198e841d67498c3bcd
+  docs/models/operations/request-passkey-remove-request.md:
+    id: e71aa1ecfd43
+    last_write_checksum: sha1:24501b93675edf7f806bd43a304cd5e90b1ca31d
+    pristine_git_object: f630a0a5f8fe3f9c1436a108998e9502d871337f
+  docs/models/operations/request-passkey-remove-response.md:
+    id: d731572df6ee
+    last_write_checksum: sha1:8f108f4a2d39914ea1f4c987cfddf5cccd2a4a11
+    pristine_git_object: c57aac81d12dfbfac277eab3d6274df7b2fb4b31
   docs/models/operations/row-status.md:
     id: 3f5849671080
     last_write_checksum: sha1:bf78d6c4999f6731ad122c89226e3124488e3ae3
@@ -853,8 +925,8 @@ trackedFiles:
     pristine_git_object: 174db806732e5187018dda117d87a72ea606adbf
   docs/models/operations/sdk-create-verification-link-request.md:
     id: 32351d1d9cfc
-    last_write_checksum: sha1:66afd860179cfd4ce779528dc73dec95882417df
-    pristine_git_object: d066ae016bc2bf08315ec4b047c0cf23b952309f
+    last_write_checksum: sha1:82bb1258cc607ede554187f52ad34e14ff9510ec
+    pristine_git_object: 57f0614209c4175eaad5139e786548106b0a747e
   docs/models/operations/sdk-create-verification-link-response.md:
     id: 94e2e8fb77e0
     last_write_checksum: sha1:54d737cb762fd08a37fcc737c58bacbb957c042a
@@ -1397,8 +1469,8 @@ trackedFiles:
     pristine_git_object: e64dadb3aa318d4e6558e842175b1e451a5e7a93
   docs/sdks/inlinepasskey/README.md:
     id: 45353304a944
-    last_write_checksum: sha1:b8aee598f523bbfc63634bf3a78982cd4a50636f
-    pristine_git_object: 4bb8c57c88836d20a8981d23f5608a598a9b44bb
+    last_write_checksum: sha1:8bf6c1cc96987186828d0e8a46ea39266ac3006a
+    pristine_git_object: 8959188d0cf1094b145963923b7c98d33dc9e379
   docs/sdks/recovery/README.md:
     id: 93522ae12f00
     last_write_checksum: sha1:477b945cf060d160c1859f5f80cfcdaadba654db
@@ -1571,6 +1643,18 @@ trackedFiles:
     id: be5f97911d14
     last_write_checksum: sha1:8bc771b8d6769015f15c081fec94c0810a7cdefb
     pristine_git_object: af845c77e18d004403a97f4ee7bfb56e6c8e3230
+  src/funcs/inline-passkey-manage-options.ts:
+    id: e6118e5295d4
+    last_write_checksum: sha1:c518e26398f67cf5a4779d57c24ce8c7baaae4da
+    pristine_git_object: 9e9e0772f418d28f587d45828463e2bbacd4499c
+  src/funcs/inline-passkey-manage-passkeys.ts:
+    id: a8a4446a7f97
+    last_write_checksum: sha1:174c41482f9a80f02062ca0195bf70cd9c611494
+    pristine_git_object: 45f2a7237a0abb66d1eb8b8b2bb31a514d1876af
+  src/funcs/inline-passkey-remove-passkey.ts:
+    id: cfa6ebfc11be
+    last_write_checksum: sha1:2a851ca25242ad6436c422689f2c2f6d3a7e8358
+    pristine_git_object: d9c5a9b75655bc3ad3986fbfbcc9f94f96cb010b
   src/funcs/recovery-exchange.ts:
     id: e70bcc0bd892
     last_write_checksum: sha1:c74169e621a63a3116c3dbb5cc84547215ef69be
@@ -1901,8 +1985,8 @@ trackedFiles:
     pristine_git_object: d0ac037e974320d791f13a836b9e9455c64dbe4e
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:fc78c4d8db43b8e81bc61fb6431800350a5347e8
-    pristine_git_object: 96a035639b29aaf7e2f7a0e48956de915ac869a0
+    last_write_checksum: sha1:f8357e6713218d085339432c635b04356c84e8f5
+    pristine_git_object: bebe8a6d59ca598827e94ee47bb24c9b853b3c9e
   src/models/operations/recovery-exchange.ts:
     id: a4b317290b17
     last_write_checksum: sha1:201ee98cba369cdefe672f03ee5e087abe10eb7d
@@ -1915,10 +1999,22 @@ trackedFiles:
     id: e141fb1de34b
     last_write_checksum: sha1:7a80a6f45830de8e67cd625585a8b2e6e8c39ad6
     pristine_git_object: ff3926f8082e99816df6e2012221ab7964e83f8a
+  src/models/operations/request-passkey-manage-options.ts:
+    id: 3394b20b5ba6
+    last_write_checksum: sha1:0b41017d4fbfd5febdce4d97e961312bb65e7928
+    pristine_git_object: 6666848c67c2944e3189c4b918c2828eaf0294ea
+  src/models/operations/request-passkey-manage-view.ts:
+    id: 15f1d0201643
+    last_write_checksum: sha1:0db78a80ead1f429745a78a57e27b4489231c9cc
+    pristine_git_object: abe232076d97215e95dc380aa5d6fb405d7449cf
   src/models/operations/request-passkey-options.ts:
     id: be8785fe11e0
     last_write_checksum: sha1:2396742dac740f38b37616c58162a9f76073885f
     pristine_git_object: 21eda11dec0a6c1fa7394e3cb26ad5bc13887152
+  src/models/operations/request-passkey-remove.ts:
+    id: 5bf7bb868ccb
+    last_write_checksum: sha1:a6b5b1069560088c3f443b2feda1954be7da14b2
+    pristine_git_object: d009750e55d3ab6f881eb96943ca2e4971f1745e
   src/models/operations/sdk-authorize-tool.ts:
     id: e8a98580ac58
     last_write_checksum: sha1:6483db1b9f5726fac9b6831700ebf519e568820c
@@ -1933,8 +2029,8 @@ trackedFiles:
     pristine_git_object: c911c4f5461fb3295f4eb16a103eccecad8b839d
   src/models/operations/sdk-create-verification-link.ts:
     id: 6bdc1ce9c42e
-    last_write_checksum: sha1:897cbbb05e367b8a18f0acbf8010c740c5b861f7
-    pristine_git_object: e6da9509033719837cca2e71cdd7640be65f513d
+    last_write_checksum: sha1:e74ffc9f30679ca5fd3ad2668052ecdba59fcf80
+    pristine_git_object: d4cb5968d45ebb79b869c3c26718074da830095c
   src/models/operations/sdk-get-partner-config.ts:
     id: c0e4fd103d1a
     last_write_checksum: sha1:9ea4590a99fa3aac8d5b0fdb2cfddf25996c13aa
@@ -2037,8 +2133,8 @@ trackedFiles:
     pristine_git_object: ecac2264817bb369ff2dbf0f0e9029807e67ff77
   src/sdk/inline-passkey.ts:
     id: 1ecd31c41b08
-    last_write_checksum: sha1:4c7229ed86996387c380e907e3914e02908045a6
-    pristine_git_object: 491282cb2334fe5c33bd105e7f49b83d50b58642
+    last_write_checksum: sha1:58109c17dd4248d5f8cfbe88c56f20b20022414f
+    pristine_git_object: e6ba3d76bd7ccd028f0c9ea8ae35a87ed432e349
   src/sdk/recovery.ts:
     id: 0ce8244c5f15
     last_write_checksum: sha1:306b50ff70d009202ea9964f29e7165efdf0d938
@@ -2587,6 +2683,27 @@ examples:
     speakeasy-default-secured-accounts-number-check-result:
       requestBody:
         application/json: {"request_id": "<id>"}
+      responses:
+        "200":
+          application/json: {"data": {}}
+  RequestPasskeyManageOptions:
+    speakeasy-default-request-passkey-manage-options:
+      requestBody:
+        application/json: {"request_id": "<id>", "action": "view"}
+      responses:
+        "200":
+          application/json: {"data": {"data": {"options": {"challenge": "<value>", "rpId": "botshield.ai"}}}}
+  RequestPasskeyManageView:
+    speakeasy-default-request-passkey-manage-view:
+      requestBody:
+        application/json: {"request_id": "<id>", "challenge_id": "75c94224-f66d-4c5d-b72a-ced1d4cdca95", "response": {"id": "<id>", "rawId": "<id>", "type": "public-key", "response": {"clientDataJSON": "<value>", "authenticatorData": "<value>", "signature": "<value>"}}}
+      responses:
+        "200":
+          application/json: {"data": {}}
+  RequestPasskeyRemove:
+    speakeasy-default-request-passkey-remove:
+      requestBody:
+        application/json: {"request_id": "<id>", "challenge_id": "5df7f253-e05e-47d2-ab5f-67232f788deb", "response": {"id": "<id>", "rawId": "<id>", "type": "public-key", "response": {"clientDataJSON": "<value>", "authenticatorData": "<value>", "signature": "<value>"}}, "credential_id": "<id>"}
       responses:
         "200":
           application/json: {"data": {}}
